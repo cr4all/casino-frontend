@@ -144,6 +144,14 @@ const LOGO_RULES: { test: (slug: string, name: string) => boolean; url: string }
   },
   {
     test: (s, n) =>
+      s === 'maverix' ||
+      n === 'maverix' ||
+      s.includes('maverix') ||
+      n.includes('maverix'),
+    url: '/providers/maverix.png',
+  },
+  {
+    test: (s, n) =>
       s === 'dreamplay' ||
       n === 'dreamplay' ||
       s.includes('dreamplay') ||
