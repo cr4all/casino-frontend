@@ -144,6 +144,15 @@ const LOGO_RULES: { test: (slug: string, name: string) => boolean; url: string }
   },
   {
     test: (s, n) =>
+      s === 'fastspin' ||
+      n === 'fastspin' ||
+      s.includes('fastspin') ||
+      n.includes('fastspin') ||
+      n.includes('fast spin'),
+    url: '/providers/fastspin.png',
+  },
+  {
+    test: (s, n) =>
       s === 'maverix' ||
       n === 'maverix' ||
       s.includes('maverix') ||

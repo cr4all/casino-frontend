@@ -19,7 +19,9 @@ const MEGAFAIR_CODE_THUMBNAIL_EXTENSIONS = ['png', 'webp', 'jpg', 'jpeg'] as con
 /** CQ9 single-file cards under casino-assets /providers/cq9/{gamecode}.* (no bg/icon overlay). */
 const CQ9_CODE_THUMBNAIL_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'] as const;
 /** Lucky Heaven lobby cards: slugified game names as `{name}.jpg` under /providers/luckyheaven/. */
-const LUCKYHEAVEN_CODE_THUMBNAIL_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'] as const;
+const LUCKYHEAVEN_CODE_THUMBNAIL_EXTENSIONS = ['png', 'jpeg', 'png', 'webp'] as const;
+/** FastSpin catalog thumbs are uploaded to R2 as `{gameCode}.jpg` under /providers/fastspin/. */
+const FASTSPIN_CODE_THUMBNAIL_EXTENSIONS = ['png', 'jpeg', 'jpg', 'webp'] as const;
 
 function slugifyGameName(name: string): string {
   return name
@@ -78,6 +80,12 @@ function isLuckyHeavenSlug(slug: string | null | undefined): boolean {
   return key === 'luckyheaven' || key.includes('luckyheaven');
 }
 
+function isFastSpinSlug(slug: string | null | undefined): boolean {
+  if (!slug) return false;
+  const key = slug.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return key === 'fastspin' || key.includes('fastspin');
+}
+
 function providerFolders(game: Game): string[] {
   const folders = [game.vendor?.slug, game.provider?.slug].filter(
     (slug): slug is string => typeof slug === 'string' && slug.length > 0,
@@ -116,6 +124,10 @@ function providerFolders(game: Game): string[] {
     folders.push('luckyheaven');
   }
 
+  if (folders.some(isFastSpinSlug) && !folders.includes('fastspin')) {
+    folders.push('fastspin');
+  }
+
   return [...new Set(folders)];
 }
 
@@ -151,7 +163,11 @@ export function isLuckyHeavenGame(game: Game): boolean {
   return [game.vendor?.slug, game.provider?.slug].some(isLuckyHeavenSlug);
 }
 
-/** API thumbnail 없을 때 시도할 로컬 경로 목록 (우선순위 순) */
+export function isFastSpinGame(game: Game): boolean {
+  return [game.vendor?.slug, game.provider?.slug].some(isFastSpinSlug);
+}
+
+/** API thumbnail absent; local fallback candidates (Priority order) */
 export function getLocalGameThumbnailCandidates(game: Game): string[] {
   const folders = providerFolders(game);
   if (folders.length === 0) return [];
@@ -199,7 +215,9 @@ export function getLocalGameThumbnailCandidates(game: Game): string[] {
             ? MEGAFAIR_CODE_THUMBNAIL_EXTENSIONS
             : isLuckyHeavenGame(game)
               ? LUCKYHEAVEN_CODE_THUMBNAIL_EXTENSIONS
-              : CODE_THUMBNAIL_EXTENSIONS;
+              : isFastSpinGame(game)
+                ? FASTSPIN_CODE_THUMBNAIL_EXTENSIONS
+                : CODE_THUMBNAIL_EXTENSIONS;
 
   if (gameCode) {
     for (const folder of folders) {
@@ -220,7 +238,9 @@ export function getLocalGameThumbnailCandidates(game: Game): string[] {
             ? ZILLION_CODE_THUMBNAIL_EXTENSIONS
             : isLuckyHeavenGame(game)
               ? LUCKYHEAVEN_CODE_THUMBNAIL_EXTENSIONS
-              : THUMBNAIL_EXTENSIONS;
+              : isFastSpinGame(game)
+                ? FASTSPIN_CODE_THUMBNAIL_EXTENSIONS
+                : THUMBNAIL_EXTENSIONS;
     for (const folder of folders) {
       // TPG (and similar) ship name-slug thumbs under casino-assets /providers/{slug}/games/.
       for (const ext of nameExtensions) {
@@ -235,7 +255,7 @@ export function getLocalGameThumbnailCandidates(game: Game): string[] {
   return candidates;
 }
 
-/** API thumbnail + 로컬 fallback 후보 (중복 제거, 우선순위 유지) */
+/** API thumbnail + Local GameThumbnail Fallback Candidates   (Deduplication, Priority maintained) */
 export function getGameThumbnailCandidates(game: Game): string[] {
   const candidates: string[] = [];
 
