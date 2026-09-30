@@ -199,8 +199,6 @@ const LOGO_RULES: { test: (slug: string, name: string) => boolean; url: string }
       n === 'betcore' ||
       s.includes('betcore') ||
       n.includes('betcore') ||
-      s === 'tvbet' ||
-      n === 'tvbet' ||
       n.includes('bet core'),
     url: '/providers/betcore.png',
   },
