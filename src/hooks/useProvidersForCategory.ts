@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { gameApi, type GameVendor } from '@/api/game.api';
 import { useGameVendors } from '@/hooks/useGameVendors';
+import { useAuthStore } from '@/stores/authStore';
 
 /**
  * Returns vendors for the provider dropdown.
@@ -9,6 +10,7 @@ import { useGameVendors } from '@/hooks/useGameVendors';
  */
 export function useProvidersForCategory(typeSlug: string | null) {
   const { vendors: allVendors, loading: allLoading } = useGameVendors();
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const [typedVendors, setTypedVendors] = useState<GameVendor[]>([]);
   const [typedLoading, setTypedLoading] = useState(false);
 
@@ -43,7 +45,7 @@ export function useProvidersForCategory(typeSlug: string | null) {
     return () => {
       cancelled = true;
     };
-  }, [typeSlug]);
+  }, [isAuthenticated, typeSlug]);
 
   const vendors = typeSlug ? typedVendors : allVendors;
   const loading = typeSlug ? typedLoading || allLoading : allLoading;

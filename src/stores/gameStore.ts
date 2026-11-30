@@ -9,10 +9,12 @@ interface GameStore {
   vendorsFetched: boolean;
   typesFetched: boolean;
   fetchVendors: () => Promise<GameVendor[]>;
+  resetVendors: () => void;
   fetchTypes: () => Promise<GameType[]>;
 }
 
 let vendorsInflight: Promise<GameVendor[]> | null = null;
+let vendorsGeneration = 0;
 let typesInflight: Promise<GameType[]> | null = null;
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -27,22 +29,35 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (get().vendorsFetched) return get().vendors;
     if (vendorsInflight) return vendorsInflight;
 
+    const generation = vendorsGeneration;
     set({ loadingVendors: true });
     vendorsInflight = gameApi
       .getVendors()
       .then((vendors) => {
-        set({ vendors, vendorsFetched: true, loadingVendors: false });
+        if (generation === vendorsGeneration) {
+          set({ vendors, vendorsFetched: true, loadingVendors: false });
+        }
         return vendors;
       })
       .catch(() => {
-        set({ loadingVendors: false });
+        if (generation === vendorsGeneration) {
+          set({ loadingVendors: false });
+        }
         return [] as GameVendor[];
       })
       .finally(() => {
-        vendorsInflight = null;
+        if (generation === vendorsGeneration) {
+          vendorsInflight = null;
+        }
       });
 
     return vendorsInflight;
+  },
+
+  resetVendors: () => {
+    vendorsGeneration += 1;
+    vendorsInflight = null;
+    set({ vendors: [], vendorsFetched: false, loadingVendors: false });
   },
 
   fetchTypes: async () => {
