@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useUiStore } from '@/stores/uiStore';
 import { useLanguageStore } from '@/stores/languageStore';
 import { useTranslation } from '@/hooks/useTranslation';
-import { getApiErrorMessage } from '@/utils/apiError';
+import { getApiErrorCode, getApiErrorMessage } from '@/utils/apiError';
 
 interface SportsIframePageProps {
   mode: SportsIframeMode;
@@ -18,6 +18,7 @@ export function SportsIframePage({ mode }: SportsIframePageProps) {
   const openModal = useUiStore((s) => s.openModal);
   const [launchUrl, setLaunchUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [maintenance, setMaintenance] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export function SportsIframePage({ mode }: SportsIframePageProps) {
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setMaintenance(false);
     setLaunchUrl(null);
 
     SportsService.launch(mode, { language })
@@ -41,6 +43,10 @@ export function SportsIframePage({ mode }: SportsIframePageProps) {
       })
       .catch((err) => {
         if (!cancelled) {
+          if (getApiErrorCode(err) === 'SPORTS_MAINTENANCE') {
+            setMaintenance(true);
+            return;
+          }
           setError(getApiErrorMessage(err, t('sports.error')));
         }
       })
@@ -73,6 +79,15 @@ export function SportsIframePage({ mode }: SportsIframePageProps) {
         <h1 className="sr-only">{pageHeading}</h1>
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent-gold border-t-transparent" />
         <p className="text-sm text-muted">{t('sports.launching')}</p>
+      </div>
+    );
+  }
+
+  if (maintenance) {
+    return (
+      <div className={`${sportsShellClass} items-center justify-center gap-3 px-4 text-center`}>
+        <h1 className="text-lg font-semibold text-white">{t('sports.maintenance')}</h1>
+        <p className="max-w-sm text-sm text-muted">{t('sports.maintenanceHint')}</p>
       </div>
     );
   }

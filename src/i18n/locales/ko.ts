@@ -98,7 +98,9 @@ export const ko: LocaleTree = {
   "sports": {
     "launching": "스포츠북 로딩 중...",
     "error": "스포츠북을 불러올 수 없습니다.",
-    "loginRequired": "스포츠 베팅을 이용하려면 로그인해 주세요."
+    "loginRequired": "스포츠 베팅을 이용하려면 로그인해 주세요.",
+    "maintenance": "점검중",
+    "maintenanceHint": "스포츠북이 점검 중입니다. 잠시 후 다시 이용해 주세요."
   },
   "liveChat": {
     "title": "라이브 채팅",

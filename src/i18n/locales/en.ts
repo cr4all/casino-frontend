@@ -103,6 +103,8 @@ export const en = {
     launching: 'Loading sportsbook...',
     error: 'Unable to load sportsbook.',
     loginRequired: 'Sign in to access sports betting.',
+    maintenance: 'Under maintenance',
+    maintenanceHint: 'The sportsbook is under maintenance. Please try again later.',
   },
   liveChat: {
     title: 'Live Chat',
