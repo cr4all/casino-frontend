@@ -6,6 +6,19 @@ export const GAME_POPUP_NAME = 'casino-game-play';
 export const GAME_FOCUS_CHANNEL = 'casino-game-focus';
 
 let gamePopupRef: Window | null = null;
+let closeListenerReady = false;
+
+function ensurePopupCloseListener() {
+  if (closeListenerReady || typeof BroadcastChannel === 'undefined') return;
+  closeListenerReady = true;
+
+  const channel = new BroadcastChannel(GAME_FOCUS_CHANNEL);
+  channel.onmessage = (event: MessageEvent<{ type?: string }>) => {
+    if (event.data?.type !== 'close' || !gamePopupRef || gamePopupRef.closed) return;
+    gamePopupRef.close();
+    gamePopupRef = null;
+  };
+}
 
 function focusPopup(popup: Window) {
   popup.focus();
@@ -54,6 +67,8 @@ export function openGameWindow(gameId: number, navigate?: NavigateFunction): boo
     'scrollbars=no',
     'resizable=yes',
   ].join(',');
+
+  ensurePopupCloseListener();
 
   // Reuse the single named popup when it is still open.
   const popup = window.open(url, GAME_POPUP_NAME, features);

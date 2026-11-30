@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useLanguageInit } from '@/hooks/useLanguageInit';
 import { useScrollToTopOnNavigate } from '@/hooks/useScrollToTopOnNavigate';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Modal } from '@/components/common/Modal';
 import { GameService } from '@/services/GameService';
 import { getApiErrorMessage } from '@/utils/apiError';
 import { isNativeApp } from '@/utils/capacitor';
@@ -64,10 +65,19 @@ export function GamePlayPage() {
   }, [id, nativeApp]);
 
   const handleClose = () => {
-    if (nativeApp || !window.opener) {
+    if (nativeApp) {
       navigate(-1);
       return;
     }
+
+    try {
+      const channel = new BroadcastChannel(GAME_FOCUS_CHANNEL);
+      channel.postMessage({ type: 'close' });
+      channel.close();
+    } catch {
+      // Parent close signal is optional; window.close() covers script-opened popups.
+    }
+
     window.close();
   };
 
@@ -109,16 +119,18 @@ export function GamePlayPage() {
 
   if (error || !launchUrl) {
     return (
-      <div className={`${playShellClass} items-center justify-center gap-4 px-6 text-center`}>
-        <p className="text-red-400">{error ?? t('gamePlay.launchFailed')}</p>
-        <p className="text-sm text-muted">{t('gamePlay.tryAgain')}</p>
-        <button
-          type="button"
-          onClick={handleClose}
-          className="rounded-lg bg-accent-gold px-6 py-2 text-sm font-bold text-background hover:bg-accent-gold/90"
-        >
-          {t('gamePlay.closeWindow')}
-        </button>
+      <div className={playShellClass}>
+        <Modal isOpen onClose={handleClose} title={t('gamePlay.launchFailed')}>
+          <p className="whitespace-pre-wrap text-sm text-red-400">{error ?? t('gamePlay.launchFailed')}</p>
+          <p className="mt-2 text-sm text-muted">{t('gamePlay.tryAgain')}</p>
+          <button
+            type="button"
+            onClick={handleClose}
+            className="mt-6 w-full rounded-lg bg-accent-gold py-2.5 text-sm font-bold text-background transition-colors hover:bg-accent-gold/90"
+          >
+            {t('gamePlay.closeWindow')}
+          </button>
+        </Modal>
       </div>
     );
   }
