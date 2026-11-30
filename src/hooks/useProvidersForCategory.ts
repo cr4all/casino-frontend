@@ -22,6 +22,9 @@ export function useProvidersForCategory(typeSlug: string | null) {
     }
 
     let cancelled = false;
+    // Dropping the previous tab's vendors prevents selecting a studio that
+    // has no games in the newly selected type while the request is in flight.
+    setTypedVendors([]);
     setTypedLoading(true);
 
     gameApi
