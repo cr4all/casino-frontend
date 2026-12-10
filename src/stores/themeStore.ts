@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export const THEME_STORAGE_KEY = 'ibets24-theme';
+export const THEME_STORAGE_KEY = 'uwinmax-theme';
 
 export type Theme = 'dark' | 'light';
 

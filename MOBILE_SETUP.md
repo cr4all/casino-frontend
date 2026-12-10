@@ -1,11 +1,11 @@
-# iBets24 Mobile Setup (Capacitor)
+# Uwinmax Mobile Setup (Capacitor)
 
 This repository ships as a Vite + React SPA for the website and as **bundled web assets** inside Capacitor Android / iOS apps. Production native builds do **not** load a remote website URL.
 
 | Identifier | Value |
 |---|---|
-| App name | `iBets24` |
-| Application ID / Bundle ID | `com.ibets24.app` |
+| App name | `Uwinmax` |
+| Application ID / Bundle ID | `com.uwinmax.app` |
 | Web output directory | `dist/` |
 | Capacitor version | 8.x |
 
@@ -50,12 +50,12 @@ cp .env.mobile.example .env.mobile
 2. Edit `.env.mobile` (gitignored). Minimum for production:
 
 ```env
-VITE_API_URL=https://api.ibets24.com/api/v1
-VITE_REVERB_HOST=api.ibets24.com
+VITE_API_URL=https://api.uwinmax.com/api/v1
+VITE_REVERB_HOST=api.uwinmax.com
 VITE_REVERB_PORT=443
 VITE_REVERB_SCHEME=https
 VITE_REVERB_APP_KEY=<your-production-reverb-key>
-VITE_ASSETS_BASE_URL=https://image.ibets24.com
+VITE_ASSETS_BASE_URL=https://image.uwinmax.com
 ```
 
 3. Optional: Turnstile, Sentry, PostHog, Tawk, assets base URL — same `VITE_*` names as the website.
@@ -111,7 +111,7 @@ Live reload against a remote URL is **not** configured for release. For local de
 
 1. `npm run mobile:sync`
 2. `npm run mobile:ios` (or open `ios/App/App.xcodeproj`)
-3. Select Team / signing certificate for `com.ibets24.app`
+3. Select Team / signing certificate for `com.uwinmax.app`
 4. Run on Simulator or device
 
 ### Release (manual)
@@ -127,7 +127,7 @@ Live reload against a remote URL is **not** configured for release. For local de
 | Setting | Where |
 |---|---|
 | App name | `capacitor.config.ts` → `appName`; iOS `CFBundleDisplayName`; Android `@string/app_name` |
-| Application ID | `capacitor.config.ts` → `appId` (`com.ibets24.app`) |
+| Application ID | `capacitor.config.ts` → `appId` (`com.uwinmax.app`) |
 | Android icons | `android/app/src/main/res/mipmap-*` |
 | iOS icons | Xcode → `App` target → App Icons |
 | Splash | Android `styles.xml` / splash resources; iOS `LaunchScreen.storyboard` |

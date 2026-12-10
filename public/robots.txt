@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ibets24.com/sitemap.xml
+Sitemap: https://uwinmax.com/sitemap.xml

@@ -9,15 +9,15 @@ import {
 
 describe('apiHostname', () => {
   it('prefixes api. and strips www', () => {
-    expect(apiHostname('ibets24.eu')).toBe('api.ibets24.eu');
-    expect(apiHostname('www.ibets24.eu')).toBe('api.ibets24.eu');
-    expect(apiHostname('api.ibets24.com')).toBe('api.ibets24.com');
+    expect(apiHostname('uwinmax.eu')).toBe('api.uwinmax.eu');
+    expect(apiHostname('www.uwinmax.eu')).toBe('api.uwinmax.eu');
+    expect(apiHostname('api.uwinmax.com')).toBe('api.uwinmax.com');
   });
 
   it('maps dev. hosts to api-dev. (not api.dev.)', () => {
-    expect(apiHostname('dev.ibets24.com')).toBe('api-dev.ibets24.com');
-    expect(apiHostname('www.dev.ibets24.com')).toBe('api-dev.ibets24.com');
-    expect(apiHostname('api-dev.ibets24.com')).toBe('api-dev.ibets24.com');
+    expect(apiHostname('dev.uwinmax.com')).toBe('api-dev.uwinmax.com');
+    expect(apiHostname('www.dev.uwinmax.com')).toBe('api-dev.uwinmax.com');
+    expect(apiHostname('api-dev.uwinmax.com')).toBe('api-dev.uwinmax.com');
   });
 });
 
@@ -25,7 +25,7 @@ describe('resolveApiBaseUrl', () => {
   it('uses override in dev', () => {
     expect(
       resolveApiBaseUrl({
-        hostname: 'ibets24.eu',
+        hostname: 'uwinmax.eu',
         protocol: 'https:',
         isDev: true,
         override: 'http://localhost:8000/api/v1',
@@ -36,21 +36,21 @@ describe('resolveApiBaseUrl', () => {
   it('derives api host in production', () => {
     expect(
       resolveApiBaseUrl({
-        hostname: 'www.ibets24.eu',
+        hostname: 'www.uwinmax.eu',
         protocol: 'https:',
         isDev: false,
       }),
-    ).toBe('https://api.ibets24.eu/api/v1');
+    ).toBe('https://api.uwinmax.eu/api/v1');
   });
 
   it('derives api-dev host for deployed dev. domains', () => {
     expect(
       resolveApiBaseUrl({
-        hostname: 'dev.ibets24.com',
+        hostname: 'dev.uwinmax.com',
         protocol: 'https:',
         isDev: false,
       }),
-    ).toBe('https://api-dev.ibets24.com/api/v1');
+    ).toBe('https://api-dev.uwinmax.com/api/v1');
   });
 
   it('uses override for localhost / IP even when not DEV', () => {
@@ -67,11 +67,11 @@ describe('resolveApiBaseUrl', () => {
 
 describe('resolveReverb*', () => {
   it('derives wss settings from page host in production', () => {
-    expect(resolveReverbHost({ hostname: 'ibets24.co', isDev: false })).toBe('api.ibets24.co');
+    expect(resolveReverbHost({ hostname: 'uwinmax.co', isDev: false })).toBe('api.uwinmax.co');
     expect(
-      resolveReverbScheme({ hostname: 'ibets24.co', protocol: 'https:', isDev: false }),
+      resolveReverbScheme({ hostname: 'uwinmax.co', protocol: 'https:', isDev: false }),
     ).toBe('https');
-    expect(resolveReverbPort({ hostname: 'ibets24.co', protocol: 'https:', isDev: false })).toBe(
+    expect(resolveReverbPort({ hostname: 'uwinmax.co', protocol: 'https:', isDev: false })).toBe(
       443,
     );
   });

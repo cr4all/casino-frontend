@@ -162,7 +162,7 @@ export const id: LocaleTree = {
     "aml": "Kebijakan AML",
     "kyc": "Kebijakan KYC",
     "disclaimer": "18+ | Bermain dengan bijak. Judi dapat menyebabkan ketergantungan.",
-    "copyright": "© {{year}} iBets24. Hak cipta dilindungi."
+    "copyright": "© {{year}} Uwinmax. Hak cipta dilindungi."
   },
   "legal": {
     "backHome": "← Kembali ke beranda"
@@ -620,7 +620,7 @@ export const id: LocaleTree = {
     "comingSoon": "Segera hadir"
   },
   "cookies": {
-    "title": "iBets24 menggunakan cookie",
+    "title": "Uwinmax menggunakan cookie",
     "description": "Kami menggunakan cookie untuk memberikan pengalaman yang lebih baik dan personal. Untuk informasi lebih lanjut, lihat",
     "policyLink": "Kebijakan Cookie",
     "settings": "Pengaturan cookie",
@@ -837,7 +837,7 @@ export const id: LocaleTree = {
     "hybridPoint1": "CPA pada deposit pertama plus RevShare untuk aktivitas mendatang",
     "hybridPoint2": "Pembagian fleksibel disesuaikan dengan profil lalu lintas Anda",
     "hybridPoint3": "Populer di kalangan influencer dan mitra multi-saluran",
-    "benefitsTitle": "Mengapa Bermitra dengan iBets24?",
+    "benefitsTitle": "Mengapa Bermitra dengan Uwinmax?",
     "benefitsSubtitle": "Kami berinvestasi dalam konversi, retensi, dan kedalaman produk agar rujukan Anda terus bermain — dan Anda terus mendapatkan.",
     "benefit1Title": "Portofolio Produk Lengkap",
     "benefit1Desc": "Promosikan slot, meja dealer langsung, game crash, dan taruhan olahraga dari satu merek — lebih banyak cara untuk mengonversi setiap pengunjung.",
@@ -854,7 +854,7 @@ export const id: LocaleTree = {
     "howTitle": "Cara Kerjanya",
     "howSubtitle": "Dari pendaftaran hingga pembayaran dalam empat langkah mudah.",
     "step1Title": "Daftar dan Dapatkan Persetujuan",
-    "step1Desc": "Email partners@ibets24.com dengan sumber lalu lintas, pasar target, dan metode promosi Anda. Kami meninjau kesesuaian dan kepatuhan sebelum onboarding.",
+    "step1Desc": "Email partners@uwinmax.com dengan sumber lalu lintas, pasar target, dan metode promosi Anda. Kami meninjau kesesuaian dan kepatuhan sebelum onboarding.",
     "step2Title": "Terima Aset Pelacakan Anda",
     "step2Desc": "Mitra yang disetujui mendapat kode referral unik, tautan pelacakan, dan akses ke Affiliate Portal dengan pelaporan kinerja langsung.",
     "step3Title": "Bawa Pemain yang Memenuhi Syarat",
@@ -873,8 +873,8 @@ export const id: LocaleTree = {
     "businessCta": "Kirim Proposal B2B",
     "ctaTitle": "Siap Tumbuh Bersama?",
     "ctaSubtitle": "Ceritakan tentang audiens dan saluran lalu lintas Anda. Tim kami akan merespons dengan ketentuan komisi yang disesuaikan dan langkah selanjutnya.",
-    "partnersEmail": "partners@ibets24.com",
-    "supportNote": "Untuk masalah akun pemain, pembayaran, atau bonus, hubungi support@ibets24.com — bukan kotak masuk partners.",
+    "partnersEmail": "partners@uwinmax.com",
+    "supportNote": "Untuk masalah akun pemain, pembayaran, atau bonus, hubungi support@uwinmax.com — bukan kotak masuk partners.",
     "backHome": "← Kembali ke beranda"
   }
 };

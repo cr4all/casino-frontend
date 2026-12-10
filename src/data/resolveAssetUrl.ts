@@ -5,7 +5,7 @@ import { getResolvedMobileEndpoints } from '@/utils/mobileEndpoints';
  * Used when a mobile build omits VITE_ASSETS_BASE_URL. The WebView origin is
  * https://localhost, so a relative `/providers/...` path would 404.
  */
-const MOBILE_ASSETS_BASE_URL = 'https://image.ibets24.com';
+const MOBILE_ASSETS_BASE_URL = 'https://image.uwinmax.com';
 
 function assetsBaseUrl(): string {
   const remote = getResolvedMobileEndpoints()?.assetsBaseUrl?.replace(/\/$/, '') ?? '';

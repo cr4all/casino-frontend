@@ -82,7 +82,7 @@ export const useCookieConsentStore = create<CookieConsentState>()(
       setHasHydrated: (value) => set({ hasHydrated: value }),
     }),
     {
-      name: 'ibets24-cookie-consent',
+      name: 'uwinmax-cookie-consent',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         level: state.level,

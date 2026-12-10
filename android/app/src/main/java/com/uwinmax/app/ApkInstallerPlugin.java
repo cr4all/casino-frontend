@@ -1,4 +1,4 @@
-package com.ibets24.app;
+package com.uwinmax.app;
 
 import android.content.Intent;
 import android.net.Uri;

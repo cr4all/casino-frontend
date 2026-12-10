@@ -4,9 +4,9 @@ import { getResolvedMobileEndpoints } from '@/utils/mobileEndpoints';
  * Resolves player API / Reverb endpoints from the browser host.
  *
  * Production (Cloudflare multi-domain):
- *   ibets24.eu       → https://api.ibets24.eu/api/v1
- *   www.ibets24.eu   → https://api.ibets24.eu/api/v1
- *   dev.ibets24.com  → https://api-dev.ibets24.com/api/v1  (avoids nested *.*.TLD CF SSL gap)
+ *   uwinmax.eu       → https://api.uwinmax.eu/api/v1
+ *   www.uwinmax.eu   → https://api.uwinmax.eu/api/v1
+ *   dev.uwinmax.com  → https://api-dev.uwinmax.com/api/v1  (avoids nested *.*.TLD CF SSL gap)
  *
  * Local Vite DEV / IP / localhost keeps VITE_* overrides.
  */

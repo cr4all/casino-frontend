@@ -1,12 +1,12 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 /**
- * Capacitor config for the iBets24 native apps.
+ * Capacitor config for the Uwinmax native apps.
  * Production uses bundled web assets from `dist/` — do not set server.url for release builds.
  */
 const config: CapacitorConfig = {
-  appId: 'com.ibets24.app',
-  appName: 'iBets24',
+  appId: 'com.uwinmax.app',
+  appName: 'Uwinmax',
   webDir: 'dist',
   server: {
     // Secure context on Android (required for clipboard, media, etc.).

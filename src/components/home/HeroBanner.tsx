@@ -138,7 +138,7 @@ function WelcomeHeroSlide() {
       <HeroSlideContent>
         <HeroBannerText
           topLine={isAuthenticated ? t('hero.playNow') : t('hero.registerPromo')}
-          heroLine="IBETS24"
+          heroLine="UWINMAX"
           subtitleLine={t('hero.welcomeTagline')}
         />
         <HeroCtaButton playTo="/category/all" />

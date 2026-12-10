@@ -17,8 +17,8 @@ import {
  * overridden (or the src emptied to disable the pixel) via Vite env vars so ops
  * can swap the tag without a code change.
  */
-const DEFAULT_PIXEL_ID = 'pix_ibets24';
-const DEFAULT_PIXEL_SRC = 'https://scripts.prdredir.com/scripts/pix_ibets24.js';
+const DEFAULT_PIXEL_ID = 'pix_uwinmax';
+const DEFAULT_PIXEL_SRC = 'https://scripts.prdredir.com/scripts/pix_uwinmax.js';
 
 const pixelId = (import.meta.env.VITE_MARKETING_PIXEL_ID ?? DEFAULT_PIXEL_ID).trim() || DEFAULT_PIXEL_ID;
 const pixelSrc = (import.meta.env.VITE_MARKETING_PIXEL_SRC ?? DEFAULT_PIXEL_SRC).trim();

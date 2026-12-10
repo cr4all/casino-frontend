@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">iBets24</string>
-    <string name="title_activity_main">iBets24</string>
-    <string name="package_name">com.ibets24.app</string>
-    <string name="custom_url_scheme">com.ibets24.app</string>
+    <string name="app_name">Uwinmax</string>
+    <string name="title_activity_main">Uwinmax</string>
+    <string name="package_name">com.uwinmax.app</string>
+    <string name="custom_url_scheme">com.uwinmax.app</string>
 </resources>

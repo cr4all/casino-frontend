@@ -1,4 +1,4 @@
-export const SITE_ORIGIN = 'https://ibets24.com';
+export const SITE_ORIGIN = 'https://uwinmax.com';
 
 export function absoluteUrl(pathname: string): string {
   if (pathname === '/' || pathname === '') {

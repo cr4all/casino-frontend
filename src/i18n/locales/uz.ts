@@ -160,7 +160,7 @@ export const uz: LocaleTree = {
     "aml": "AML siyosati",
     "kyc": "KYC siyosati",
     "disclaimer": "18+ | Mas'uliyat bilan o'ynang. Qimor o'yinlari qaramlik keltirib chiqarishi mumkin.",
-    "copyright": "© {{year}} iBets24. Barcha huquqlar himoyalangan."
+    "copyright": "© {{year}} Uwinmax. Barcha huquqlar himoyalangan."
   },
   "legal": {
     "backHome": "← Bosh sahifaga"
@@ -607,7 +607,7 @@ export const uz: LocaleTree = {
     "comingSoon": "Tez orada"
   },
   "cookies": {
-    "title": "iBets24 cookie-fayllardan foydalanadi",
+    "title": "Uwinmax cookie-fayllardan foydalanadi",
     "description": "Yaxshiroq va shaxsiylashtirilgan tajriba uchun cookie-fayllardan foydalanamiz. Batafsil ma'lumot uchun",
     "policyLink": "Cookie siyosati",
     "settings": "Cookie sozlamalari",
@@ -821,7 +821,7 @@ export const uz: LocaleTree = {
     "hybridPoint1": "CPA on first deposit plus RevShare on future activity",
     "hybridPoint2": "Flexible split tailored to your traffic profile",
     "hybridPoint3": "Popular with influencers and mixed-channel partners",
-    "benefitsTitle": "Why Partner with iBets24?",
+    "benefitsTitle": "Why Partner with Uwinmax?",
     "benefitsSubtitle": "We invest in conversion, retention, and product depth so your referrals keep playing — and you keep earning.",
     "benefit1Title": "Full Product Portfolio",
     "benefit1Desc": "Promote slots, live dealer tables, crash games, and sports betting from one brand — more ways to convert every visitor.",
@@ -838,7 +838,7 @@ export const uz: LocaleTree = {
     "howTitle": "How It Works",
     "howSubtitle": "From application to payout in four straightforward steps.",
     "step1Title": "Apply & Get Approved",
-    "step1Desc": "Email partners@ibets24.com with your traffic sources, target markets, and promotional methods. We review fit and compliance before onboarding.",
+    "step1Desc": "Email partners@uwinmax.com with your traffic sources, target markets, and promotional methods. We review fit and compliance before onboarding.",
     "step2Title": "Receive Your Tracking Assets",
     "step2Desc": "Approved partners get a unique referral code, tracking link, and access to the Affiliate Portal with live performance reporting.",
     "step3Title": "Drive Qualified Players",
@@ -857,8 +857,8 @@ export const uz: LocaleTree = {
     "businessCta": "Send B2B Proposals",
     "ctaTitle": "Ready to Grow Together?",
     "ctaSubtitle": "Tell us about your audience and traffic channels. Our team will respond with tailored commission terms and next steps.",
-    "partnersEmail": "partners@ibets24.com",
-    "supportNote": "For player account, payment, or bonus issues, please contact support@ibets24.com — not the partners inbox.",
+    "partnersEmail": "partners@uwinmax.com",
+    "supportNote": "For player account, payment, or bonus issues, please contact support@uwinmax.com — not the partners inbox.",
     "backHome": "← Bosh sahifaga"
   }
 };

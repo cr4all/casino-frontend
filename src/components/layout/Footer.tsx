@@ -8,8 +8,8 @@ import { useRequestLiveChat } from '@/hooks/useRequestLiveChat';
 import { typePath } from '@/stores/gameStore';
 import { handleExternalLinkClick } from '@/utils/openExternalUrl';
 
-const SUPPORT_EMAIL = 'support@ibets24.com';
-const PARTNERS_EMAIL = 'partners@ibets24.com';
+const SUPPORT_EMAIL = 'support@uwinmax.com';
+const PARTNERS_EMAIL = 'partners@uwinmax.com';
 
 const SOCIAL_LINKS = [
   {
@@ -20,7 +20,7 @@ const SOCIAL_LINKS = [
   {
     key: 'telegram',
     label: 'Telegram',
-    href: 'https://t.me/ibets24official',
+    href: 'https://t.me/uwinmaxofficial',
   },
   {
     key: 'whatsapp',

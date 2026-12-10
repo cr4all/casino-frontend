@@ -45,7 +45,7 @@ export function getInstalledAppVersion(): string {
 /** Suggested on-disk name for a published Android APK download. */
 export function apkDownloadFilename(version: string | null | undefined): string {
   const cleaned = (version ?? '').trim();
-  return `ibets24_${SEMVER.test(cleaned) ? cleaned : 'latest'}.apk`;
+  return `uwinmax_${SEMVER.test(cleaned) ? cleaned : 'latest'}.apk`;
 }
 
 function parseSemver(value: string): [number, number, number] | null {
