@@ -94,7 +94,7 @@ export function AppLayout() {
     // Vendor visibility depends on the logged-in player's currency/language.
     useGameStore.getState().resetVendors();
     void useGameStore.getState().fetchVendors();
-  }, [isAuthenticated, loadSessionPolicy]);
+  }, [user, loadSessionPolicy]);
 
   useEffect(() => {
     captureAffiliateReferralFromUrl(searchParams);
