@@ -144,6 +144,23 @@ const LOGO_RULES: { test: (slug: string, name: string) => boolean; url: string }
   },
   {
     test: (s, n) =>
+      s === 'fastspin' ||
+      n === 'fastspin' ||
+      s.includes('fastspin') ||
+      n.includes('fastspin') ||
+      n.includes('fast spin'),
+    url: '/providers/fastspin.png',
+  },
+  {
+    test: (s, n) =>
+      s === 'maverix' ||
+      n === 'maverix' ||
+      s.includes('maverix') ||
+      n.includes('maverix'),
+    url: '/providers/maverix.png',
+  },
+  {
+    test: (s, n) =>
       s === 'dreamplay' ||
       n === 'dreamplay' ||
       s.includes('dreamplay') ||
@@ -175,6 +192,15 @@ const LOGO_RULES: { test: (slug: string, name: string) => boolean; url: string }
       s.includes('megafair') ||
       n.includes('megafair'),
     url: '/providers/megafair.png',
+  },
+  {
+    test: (s, n) =>
+      s === 'betcore' ||
+      n === 'betcore' ||
+      s.includes('betcore') ||
+      n.includes('betcore') ||
+      n.includes('bet core'),
+    url: '/providers/betcore.png',
   },
   {
     // Provider slug turbogames / hall vendor turbo; on-disk logo is turbo-games.png
